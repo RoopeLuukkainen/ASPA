@@ -95,8 +95,8 @@ Tiedostonkäsittely, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Tiedos
 Rivi 11: Tiedosto-operaatio 't.fhandle.write' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 12: Tiedosto-operaatio 't.fhandle.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 13: Tiedosto-operaatio 't.fhandle.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
-Rivi 39: Tiedosto-operaatio 'f.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 31: Tiedostokahva 'f' on sulkematta.
+Rivi 39: Tiedosto-operaatio 'f.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 
 Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
