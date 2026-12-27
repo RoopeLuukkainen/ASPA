@@ -402,10 +402,10 @@ File handling: No violations detected.
 Data structures: No violations detected.
 
 Library usage, violations detected please see 'Luku 8 asiat kokoava esimerkki':
-Line 12: Import of the module 'datetime' is not in the global scope.
-Line 14: From module 'math' function(s) or module(s) are imported again.
-Line 12: From module 'datetime' function(s) or module(s) are imported again.
 Line 9: From module 'random' function(s) or module(s) are imported again.
+Line 12: Import of the module 'datetime' is not in the global scope.
+Line 12: From module 'datetime' function(s) or module(s) are imported again.
+Line 14: From module 'math' function(s) or module(s) are imported again.
 
 Exception handling: No violations detected.
 ================================================================================
@@ -423,8 +423,8 @@ Data structures: No violations detected.
 
 Library usage, violations detected please see 'Luku 8 asiat kokoava esimerkki':
 Line 10: Import of the module 'datetime' is not in the global scope.
-Line 12: Module 'math' is imported again.
 Line 10: Module 'datetime' is imported again.
+Line 12: Module 'math' is imported again.
 
 Exception handling: No violations detected.
 ================================================================================
@@ -796,8 +796,8 @@ File handling, violations detected please see Liite 5 'Tiedostoon kirjoittaminen
 Line 11: File operation 't.fhandle.write' is in different function than file open and close.
 Line 12: File operation 't.fhandle.readline' is in different function than file open and close.
 Line 13: File operation 't.fhandle.readline' is in different function than file open and close.
-Line 39: File operation 'f.readline' is in different function than file open and close.
 Line 31: File handle 'f' is left open.
+Line 39: File operation 'f.readline' is in different function than file open and close.
 
 Data structures: No violations detected.
 

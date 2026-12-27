@@ -797,7 +797,8 @@ class Model:
                 utils.create_title('NOTE', title_key, lang=self.language)
             )
 
-            for violation in violations: # TODO sort by lineno?
+            # Violations without a line number (-1) come first
+            for violation in sorted(violations, key=lambda elem: elem.lineno):
                 line_list.append(violation.get_msg(self.language))
         violations.clear()
 
@@ -839,7 +840,8 @@ class Model:
                 utils.create_title('NOTE', title_key, lang=self.language)
             )
 
-            for violation in violations: # TODO sort by lineno?
+            # Violations without a line number (-1) come first
+            for violation in sorted(violations, key=lambda elem: elem.lineno):
                 line_list.append(violation.get_msg(self.language))
         violations.clear()
 

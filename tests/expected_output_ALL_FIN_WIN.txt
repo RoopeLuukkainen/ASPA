@@ -44,10 +44,10 @@ Perustoiminnot: Ei tunnistettu tyylirikkomuksia.
 
 Aliohjelmat, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Aliohjelmat':
 Rivi 9: Komento vaikuttaisi olevan väärässä kohdin tiedostoa.
-Rivi 10: Komento vaikuttaisi olevan väärässä kohdin tiedostoa.
-Rivi 11: Komento vaikuttaisi olevan väärässä kohdin tiedostoa.
 Rivi 9: Globaalimuuttuja 'global_object'.
+Rivi 10: Komento vaikuttaisi olevan väärässä kohdin tiedostoa.
 Rivi 10: Globaalimuuttuja 'global_object2'.
+Rivi 11: Komento vaikuttaisi olevan väärässä kohdin tiedostoa.
 
 Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
 
@@ -63,11 +63,11 @@ AR3_global_variable.py
 Perustoiminnot: Ei tunnistettu tyylirikkomuksia.
 
 Aliohjelmat, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Aliohjelmat':
-Rivi 24: Globaalimuuttuja 'with_global_keyword'.
-Rivi 24: Globaalimuuttuja 'another_global'.
 Rivi 8: Globaalimuuttuja 'global_list'.
 Rivi 13: Globaalimuuttuja 'unless_assigned_again'.
 Rivi 21: Muuttujalla ja kiintoarvolla on sama nimi 'variable'.
+Rivi 24: Globaalimuuttuja 'with_global_keyword'.
+Rivi 24: Globaalimuuttuja 'another_global'.
 
 Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
 
@@ -83,8 +83,6 @@ AR3_global_variable_2.py
 Perustoiminnot: Ei tunnistettu tyylirikkomuksia.
 
 Aliohjelmat, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Aliohjelmat':
-Rivi 60: Globaalimuuttuja 'global_a'.
-Rivi 61: Globaalimuuttuja 'global_b'.
 Rivi 11: Globaalimuuttuja 'global_list'.
 Rivi 12: Globaalimuuttuja 'global_list2'.
 Rivi 13: Globaalimuuttuja 'global_list3'.
@@ -96,6 +94,8 @@ Rivi 19: Globaalimuuttuja 'global_dict3'.
 Rivi 20: Globaalimuuttuja 'global_dict4'.
 Rivi 21: Globaalimuuttuja 'global_dict5'.
 Rivi 22: Globaalimuuttuja 'global_dict6'.
+Rivi 60: Globaalimuuttuja 'global_a'.
+Rivi 61: Globaalimuuttuja 'global_b'.
 Rivi 63: Muuttujalla ja kiintoarvolla on sama nimi 'global_a'.
 
 Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
@@ -408,10 +408,10 @@ Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
 Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
 Kirjaston käyttö, tyylirikkeitä havaittu, ole hyvä ja katso 'Luku 8 asiat kokoava esimerkki':
-Rivi 12: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
-Rivi 14: Kirjastosta 'math' sisällytetään sisältöä uudelleen.
-Rivi 12: Kirjastosta 'datetime' sisällytetään sisältöä uudelleen.
 Rivi 9: Kirjastosta 'random' sisällytetään sisältöä uudelleen.
+Rivi 12: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
+Rivi 12: Kirjastosta 'datetime' sisällytetään sisältöä uudelleen.
+Rivi 14: Kirjastosta 'math' sisällytetään sisältöä uudelleen.
 
 Poikkeustenkäsittely: Ei tunnistettu tyylirikkomuksia.
 ================================================================================
@@ -429,8 +429,8 @@ Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
 Kirjaston käyttö, tyylirikkeitä havaittu, ole hyvä ja katso 'Luku 8 asiat kokoava esimerkki':
 Rivi 10: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
-Rivi 12: Kirjasto 'math' sisällytetään (eng. import) uudelleen.
 Rivi 10: Kirjasto 'datetime' sisällytetään (eng. import) uudelleen.
+Rivi 12: Kirjasto 'math' sisällytetään (eng. import) uudelleen.
 
 Poikkeustenkäsittely: Ei tunnistettu tyylirikkomuksia.
 ================================================================================
@@ -805,8 +805,8 @@ Tiedostonkäsittely, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Tiedos
 Rivi 11: Tiedosto-operaatio 't.fhandle.write' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 12: Tiedosto-operaatio 't.fhandle.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 13: Tiedosto-operaatio 't.fhandle.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
-Rivi 39: Tiedosto-operaatio 'f.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 Rivi 31: Tiedostokahva 'f' on sulkematta.
+Rivi 39: Tiedosto-operaatio 'f.readline' eri aliohjelmassa kuin avaus ja sulkeminen.
 
 Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 

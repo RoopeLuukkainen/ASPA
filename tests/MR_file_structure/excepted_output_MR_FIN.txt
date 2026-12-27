@@ -181,10 +181,10 @@ Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
 Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
 Kirjaston käyttö, tyylirikkeitä havaittu, ole hyvä ja katso 'Luku 8 asiat kokoava esimerkki':
-Rivi 12: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
-Rivi 14: Kirjastosta 'math' sisällytetään sisältöä uudelleen.
-Rivi 12: Kirjastosta 'datetime' sisällytetään sisältöä uudelleen.
 Rivi 9: Kirjastosta 'random' sisällytetään sisältöä uudelleen.
+Rivi 12: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
+Rivi 12: Kirjastosta 'datetime' sisällytetään sisältöä uudelleen.
+Rivi 14: Kirjastosta 'math' sisällytetään sisältöä uudelleen.
 
 Poikkeustenkäsittely: Ei tunnistettu tyylirikkomuksia.
 ================================================================================
@@ -202,8 +202,8 @@ Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
 Kirjaston käyttö, tyylirikkeitä havaittu, ole hyvä ja katso 'Luku 8 asiat kokoava esimerkki':
 Rivi 10: Kirjaston 'datetime' sisällytys (eng. import) ei ole päätasolla.
-Rivi 12: Kirjasto 'math' sisällytetään (eng. import) uudelleen.
 Rivi 10: Kirjasto 'datetime' sisällytetään (eng. import) uudelleen.
+Rivi 12: Kirjasto 'math' sisällytetään (eng. import) uudelleen.
 
 Poikkeustenkäsittely: Ei tunnistettu tyylirikkomuksia.
 ================================================================================
