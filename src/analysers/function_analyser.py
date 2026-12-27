@@ -157,6 +157,12 @@ class FunctionAnalyser(ast.NodeVisitor):
 
         return valid_return
 
+    def _check_magic_function(self, node):
+        """Report special function names, including async methods."""
+        name = node.name
+        if name.startswith("__") and name.endswith("__") and name.strip("_"):
+            self.model.add_msg("AR9", name, lineno=node.lineno)
+
     def _check_nested_function(self, node, *args, **kwargs):
         """Method to check
         1. function definition is not at a global scope.
@@ -507,6 +513,7 @@ class FunctionAnalyser(ast.NodeVisitor):
 
         self._check_return(node)
         self._check_nested_function(node)
+        self._check_magic_function(node)
         self.generic_visit(node)
 
     def visit_AsyncFunctionDef(self, node, *args, **kwargs):
@@ -515,6 +522,7 @@ class FunctionAnalyser(ast.NodeVisitor):
         """
         self._check_return(node)
         self._check_nested_function(node)
+        self._check_magic_function(node)
         self.generic_visit(node)
 
     def visit_Yield(self, node, *args, **kwargs):
