@@ -314,6 +314,7 @@ MSG = {
         "AR6-6": ("Returning something else than a variable or constant.", NOTE),
         "AR7": ("Assigning an attribute to the function '{}'.", ERROR),
         # "AR8": ("<Statement which should not be in global scope.>", WARNING),
+        "AR9": ("Special function '{}' is defined.", NOTE),
         # "MR1": ("Element '{}' should be before '{}'.", WARNING),
         "MR1": ("Statement seems to be in wrong location.", WARNING),
         "MR2-3": ("Function call '{}()' is {} function call in the global scope."
@@ -385,6 +386,7 @@ MSG = {
         "AR6-6": ("Palautetaan jotain muuta kuin muuttujia tai avainsana.", NOTE),
         "AR7": ("Aliohjelmalle määritetään attribuuttia '{}'.", ERROR),
         # "AR8": ("<Komento, jonka ei tulisi olla päätasolla.>", WARNING),
+        "AR9": ("Määritellään erikoisfunktio '{}'.", NOTE),
         # "MR1": ("Komennon '{}' pitäisi olla ennen '{}'.", WARNING),
         "MR1": ("Komento vaikuttaisi olevan väärässä kohdin tiedostoa.", WARNING),
         "MR2-3": ("Aliohjelmakutsu '{}()' on {}. aliohjelmakutsu. Pitäisi olla vain "
