@@ -783,9 +783,7 @@ Perustoiminnot: Ei tunnistettu tyylirikkomuksia.
 
 Aliohjelmat: Ei tunnistettu tyylirikkomuksia.
 
-Tiedostonkäsittely, tyylirikkeitä havaittu, ole hyvä ja katso Liite 5 'Tiedostoon kirjoittaminen' 'Tiedostosta lukeminen':
-Rivi 15: Tiedostokahva 'f' on sulkematta.
-Rivi 24: Tiedostokahva 'f2' on sulkematta.
+Tiedostonkäsittely: Ei tunnistettu tyylirikkomuksia.
 
 Tietorakenteet: Ei tunnistettu tyylirikkomuksia.
 
