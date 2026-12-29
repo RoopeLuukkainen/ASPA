@@ -25,23 +25,32 @@ class FileHandlingAnalyser(ast.NodeVisitor):
             except AttributeError:
                 continue
 
-            temp = None
-            for opened_obj in opened_files:
-                if (closed_name == opened_obj.filehandle
-                        and closed.lineno >= opened_obj.lineno
-                        and a_utils.get_parent(opened_obj.astree, cnf.FUNC)
-                        is a_utils.get_parent(closed, cnf.FUNC)):
-                    # Lineno check is used to detect correct order when multiple
-                    # filehandles have same name in same function. However, this
-                    # can fail if opening and closing are e.g. in different
-                    # conditional statement branches (and closing branch is
-                    # before in line numbers), but then students structure is
-                    # already questionable.
-                    temp = opened_obj
+            scope = a_utils.get_parent(closed, cnf.FUNC)
+            close_path = self._branch_path(closed)
+            matched = []
+            for opened_obj in reversed(opened_files):
+                if (opened_obj.filehandle != closed_name
+                        or opened_obj.lineno > closed.lineno
+                        or a_utils.get_parent(opened_obj.astree, cnf.FUNC)
+                        is not scope):
+                    continue
 
-            # After loop to find the last opened pair for closed filehandle.
-            if temp:
-                temp.set_closed(closed.lineno)
+                path = self._branch_path(opened_obj.astree)
+                # A close inside a branch cannot close a sibling's handle.
+                # An except handler can still close a handle from the try body.
+                if any(path[s] is not None and path[s] != close_path[s]
+                       for s in path.keys() & close_path.keys()):
+                    continue
+
+                # Keep the last open on each path that joins before the close.
+                # A second open on the same path overwrites the first handle.
+                for statement in close_path:
+                    path.pop(statement, None)
+                if all(self._different_branches(path, other) for other in matched):
+                    opened_obj.set_closed(closed.lineno)
+                    matched.append(path)
+                    if not path:
+                        break
 
         for file_obj in opened_files:
             self.model.add_msg(
@@ -52,6 +61,25 @@ class FileHandlingAnalyser(ast.NodeVisitor):
             )
 
         return None
+
+    def _branch_path(self, node):
+        """Map each enclosing if or try to the branch containing node."""
+        path = {}
+        while hasattr(node, "parent_node"):
+            parent = node.parent_node
+            if isinstance(parent, cnf.FUNC):
+                break
+            if isinstance(parent, ast.If):
+                path[parent] = node in parent.body
+            elif isinstance(parent, ast.Try) and node not in parent.finalbody:
+                # The try body and else run in sequence. Finally joins all paths.
+                path[parent] = node if isinstance(node, ast.ExceptHandler) else None
+            node = parent
+        return path
+
+    def _different_branches(self, first, second):
+        """Check if two opens are in different arms of a common statement."""
+        return any(first[s] != second[s] for s in first.keys() & second.keys())
 
     def _has_open_and_close(self, node, func_handle, parent=cnf.FUNC):
         """Method to detect both, open() and close(), inside function

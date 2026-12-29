@@ -775,9 +775,7 @@ Basic commands: No violations detected.
 
 Functions: No violations detected.
 
-File handling, violations detected please see Liite 5 'Tiedostoon kirjoittaminen' 'Tiedostosta lukeminen':
-Line 12: File handle 'f' is left open.
-Line 21: File handle 'f2' is left open.
+File handling: No violations detected.
 
 Data structures: No violations detected.
 
