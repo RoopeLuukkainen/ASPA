@@ -1,8 +1,8 @@
 """Test file for TK1 check.
 TK1 check detects file handles which are left open.
 
-FIXME case where file is opened in two different branches but closed
-only after the branches. Current analyser sees this as an error.
+Regression for #13. Each handle is opened in alternative branches
+and closed after the branches. Neither handle should trigger TK1.
 
 Includes PK5 check, which detects file openings without exception
 handling.
@@ -12,7 +12,7 @@ handling.
 def TK1(argument):
     try:
         if argument:
-            f = open("test.txt", "w") # FIXME, this is not left open
+            f = open("test.txt", "w")
         else:
             f = open("test.txt", "a")
         f.write("qwerty\n")
@@ -21,7 +21,7 @@ def TK1(argument):
         pass
 
     try:
-        f2 = open("test.txt", "r") # FIXME, this is not left open
+        f2 = open("test.txt", "r")
         f2.read()
     except Exception:
         try:
