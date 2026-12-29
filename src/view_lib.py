@@ -43,8 +43,10 @@ def set_style_constants(settings):
     TEXTBOX_FONT = font.nametofont("TkFixedFont")
     TEXTBOX_FONT.configure(size=settings.get("normal_font_size", 10))
 
-    # Ttk buttons
-    ttk.Style().configure("TButton", font=NORMAL_FONT)
+    # Ttk controls
+    style = ttk.Style()
+    style.configure("TButton", font=NORMAL_FONT)
+    style.configure("TNotebook.Tab", font=NORMAL_FONT, padding=(2 * PAD, PAD))
     return None
 
 ################################################################################
@@ -65,14 +67,18 @@ class MainFrame(tk.Frame):
 
        # --------------------------------------------------------------------- #
        # Content pages
-        self.pages = {}
+        self.notebook = ttk.Notebook(self)
+        self.notebook.grid(row=0, column=0, sticky=tk.NSEW)
+        self.notebook.enable_traversal()
 
-         # CLASS names are keys.
-        for page_class in (AnalysePage, ResultPage, HelpPage):
-            page = page_class(self, controller, settings)
+        self.pages = {}
+        for page_class, label in ((AnalysePage, "analysis_tab"),
+                                  (ResultPage, "results_tab")):
+            page = page_class(self.notebook, controller, settings)
             self.pages[page_class] = page
-            page.grid(row=0, column=0, sticky=tk.NSEW)
-        self.show_page(AnalysePage)
+            self.notebook.add(page, text=cnf.GUI[self.LANG][label])
+
+        self.pages[HelpPage] = HelpPage(self, controller, settings)
 
        # --------------------------------------------------------------------- #
        # Menubar
@@ -131,10 +137,13 @@ class MainFrame(tk.Frame):
         return self.pages[page_class]
 
     def show_page(self, page_class):
-        """Method to show asked page based on given page_class."""
-        # TODO: Hide pages on background if possible
-        page = self.pages[page_class]
-        page.tkraise()
+        """Select a tab or show the user guide over the notebook."""
+        help_page = self.pages[HelpPage]
+        if page_class is HelpPage:
+            help_page.grid(row=0, column=0, sticky=tk.NSEW)
+        else:
+            help_page.grid_remove()
+            self.notebook.select(self.pages[page_class])
 
 
 ################################################################################
@@ -426,7 +435,7 @@ class ResultPage(tk.Frame):
         back_button = ttk.Button(
             button_group,
             text=cnf.GUI[self.LANG]["back"],
-            command=lambda: parent.show_page(AnalysePage)
+            command=lambda: controller.main_frame.show_page(AnalysePage)
         )
         back_button.grid(row=0, column=0, padx=PAD, pady=PAD, sticky=tk.E)
         # exit_button = ttk.Button(button_group, text="Sulje ohjelma", command=quit)

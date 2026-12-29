@@ -177,6 +177,8 @@ GUI = {
     "FIN": {
         "exit": "Sulje",
         "filemenu": "Toiminnot",
+        "analysis_tab": "Analyysivalinnat",
+        "results_tab": "Tulokset",
         "results": "Näytä tulokset",
         "BKTA": "Tee BKT-analyysi",
         "bulk_analysis": "Tee bulkki-analyysi",
@@ -200,6 +202,8 @@ GUI = {
     "ENG": {
         "exit": "Exit",
         "filemenu": "File",
+        "analysis_tab": "Analysis options",
+        "results_tab": "Results",
         "results": "Show results",
         "BKTA": "Execute BKT analysis",
         "bulk_analysis": "Execute bulk analysis",
